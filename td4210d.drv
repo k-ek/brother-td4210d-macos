@@ -1,0 +1,43 @@
+// PPD source for the Brother TD-4210D. Build with ppdc (see Makefile).
+// Margins are Brother's own: 1.5 mm at the sides, 3 mm at top and bottom.
+#include <font.defs>
+#include <raster.defs>
+DriverType custom
+Manufacturer "Brother"
+ModelName "TD-4210D"
+Attribute "NickName" "" "Brother TD-4210D (unofficial raster driver)"
+Attribute "ShortNickName" "" "Brother TD-4210D unofficial"
+Attribute "1284DeviceID" "" "MFG:Brother;MDL:TD-4210D;"
+PCFileName "td4210d.ppd"
+Version 1.0
+ColorDevice No
+ManualCopies Yes
+Throughput 1
+Font *
+Filter application/vnd.cups-raster 0 /Library/Printers/TD4210D/rastertotd4
+HWMargins 4.25 8.5 4.25 8.5
+#media "w288h432/102 x 152 mm (4 x 6 in)" 288 432
+#media "w283h425/100 x 150 mm" 283.46 425.2
+#media "w288h142/102 x 50 mm (4 x 2 in)" 288 141.5
+#media "w283h283/100 x 100 mm" 283.46 283.46
+#media "w216h73/76 x 26 mm (3 x 1 in)" 216 72.4
+#media "w144h73/51 x 26 mm (2 x 1 in)" 144 72.4
+*MediaSize w288h432
+MediaSize w283h425
+MediaSize w288h142
+MediaSize w283h283
+MediaSize w216h73
+MediaSize w144h73
+VariablePaperSize Yes
+MinSize 57 36
+MaxSize 300 720
+*Resolution k 8 0 0 0 "203dpi/203 dpi"
+Option "TDMedia/Label Type" PickOne AnySetup 10
+  *Choice "DieCut/Separate labels" ""
+  Choice "Continuous/Continuous roll" ""
+Option "TDStyle/Print Style" PickOne AnySetup 11
+  *Choice "Sharp/Sharp (text and barcodes)" ""
+  Choice "Photo/Photo (shaded pictures)" ""
+Option "TDRotate/Turn Upside Down" Boolean AnySetup 12
+  *Choice "False/No" ""
+  Choice "True/Yes" ""
